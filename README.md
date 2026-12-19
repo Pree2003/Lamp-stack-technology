@@ -1,4 +1,14 @@
-# Lamp-stack-technology
+# LAMP Stack Deployment on AWS EC2
+
+## Introduction
+
+This project demonstrates the deployment and configuration of a LAMP (Linux, Apache, MySQL, and PHP) stack on an Amazon Web Services (AWS) EC2 instance running Ubuntu Linux.
+
+The objective was to build a functional web server environment by installing and configuring the four core components of the LAMP stack. Apache was configured to serve web content, MySQL was installed for database management, and PHP was integrated with Apache to enable server-side scripting and dynamic content processing.
+
+As part of the implementation, I provisioned and accessed the EC2 instance using SSH, configured Apache Virtual Hosts, managed Linux services, and performed local and external tests to verify the web server's functionality.
+
+This hands-on project strengthened my practical understanding of Linux server administration, AWS cloud infrastructure, web server configuration, database management, and the integration of web technologies.
 
 # LAMP Stack Deployment on AWS EC2
 
