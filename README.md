@@ -10,9 +10,6 @@
 ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1)
 ![PHP](https://img.shields.io/badge/PHP-Runtime-777BB4)
 
-![LAMP stack overview](images/01-lamp-overview.png)
-
----
 
 ## Project Overview
 
@@ -67,18 +64,29 @@ I deployed a traditional **LAMP stack** on an AWS EC2 Ubuntu server, covering th
 
 ## 1. Provisioning the EC2 Instance
 
+<img width="483" height="268" alt="image" src="https://github.com/user-attachments/assets/bf32c6ed-be0e-4782-98d5-87686a9a7f3c" />
+
+
 I launched an Ubuntu EC2 instance (`t3.micro`) on AWS, configured security group rules to allow SSH and HTTP traffic, and connected to it remotely using SSH with a private key pair generated at launch.
+
+<img width="390" height="298" alt="image" src="https://github.com/user-attachments/assets/53d88c2c-9bbc-46a3-978e-b75878656dde" />
+
+<img width="360" height="200" alt="image" src="https://github.com/user-attachments/assets/4a96a7b4-e6c3-4ea8-a24b-ede010cc57b1" />
+
 
 ```bash
 sudo apt update
 sudo apt upgrade
 ```
-
-![Updating and upgrading system packages](images/02-update-upgrade-packages.jpeg)
-
----
+Updating and upgrading systems
 
 ## 2. Apache Web Server
+
+
+<img width="374" height="241" alt="image" src="https://github.com/user-attachments/assets/c57b4d5d-12e9-4467-9083-6040c4fb89a7" />
+
+<img width="343" height="275" alt="image" src="https://github.com/user-attachments/assets/7c8e2b25-ed92-4686-abd8-82d532e6fd9a" />
+
 
 I installed Apache, enabled it to start on boot, verified the service was active, and confirmed it was serving requests — first locally with `curl`, then externally through a browser.
 
@@ -89,16 +97,12 @@ sudo systemctl status apache2
 curl http://localhost:80
 ```
 
-<p float="left">
-  <img src="images/03-apache-enable.jpeg" width="45%" alt="Enabling Apache to start on boot" />
-  <img src="images/04-apache-status.jpeg" width="45%" alt="Checking Apache service status" />
-</p>
-
-![Testing Apache locally with curl](images/05-apache-curl-localhost.jpeg)
-
----
-
 ## 3. MySQL Database
+
+<img width="412" height="242" alt="image" src="https://github.com/user-attachments/assets/daa080ea-d618-44a6-b029-456b906fbab7" />
+
+<img width="415" height="219" alt="image" src="https://github.com/user-attachments/assets/1e318c49-75ee-49d6-8f10-7d2bf174cb49" />
+
 
 I installed MySQL, enabled the service, set a root password, and ran `mysql_secure_installation` to remove insecure defaults (anonymous users, remote root login, the test database). I then confirmed authenticated login worked.
 
@@ -109,21 +113,11 @@ sudo mysql_secure_installation
 sudo mysql -p
 ```
 
-<p float="left">
-  <img src="images/06-mysql-install.jpeg" width="45%" alt="Installing MySQL" />
-  <img src="images/07-mysql-status.jpeg" width="45%" alt="Checking MySQL service status" />
-</p>
-
-<p float="left">
-  <img src="images/08-mysql-secure-installation.png" width="45%" alt="Running mysql_secure_installation" />
-  <img src="images/09-mysql-login-auth.jpeg" width="45%" alt="Logging into MySQL with password authentication" />
-</p>
-
-> **Note:** all credentials used during setup are placeholders/redacted — none are committed to this repo.
-
----
 
 ## 4. PHP Runtime
+
+<img width="413" height="248" alt="image" src="https://github.com/user-attachments/assets/38062be4-c7d9-483a-b49c-b305e4ef408f" />
+
 
 I installed PHP along with `libapache2-mod-php` (so Apache can process PHP files) and `php-mysql` (so PHP can talk to the database), then verified the installed version.
 
@@ -132,14 +126,10 @@ sudo apt install php libapache2-mod-php php-mysql -y
 php -v
 ```
 
-<p float="left">
-  <img src="images/10-php-install.png" width="45%" alt="Installing PHP and required modules" />
-  <img src="images/11-php-version-check.png" width="45%" alt="Confirming the installed PHP version" />
-</p>
-
----
-
 ## 5. Apache Virtual Host & Document Root
+
+<img width="416" height="191" alt="image" src="https://github.com/user-attachments/assets/351a71ae-c826-42ce-bbed-2371e592e4fc" />
+
 
 Rather than using Apache's default site, I created a dedicated document root and a custom virtual host for the project:
 
@@ -161,9 +151,10 @@ Config file:  /etc/apache2/sites-available/projectlamp.conf
 </VirtualHost>
 ```
 
-![Apache virtual host configuration file](images/12-apache-virtualhost-config.png)
-
 After disabling the default site (`a2dissite 000-default`), enabling the new one (`a2ensite projectlamp.conf`), and testing the config for syntax errors, I reloaded Apache and confirmed the site was serving correctly:
+
+<img width="413" height="129" alt="image" src="https://github.com/user-attachments/assets/4a4648bf-9634-4fbd-bf6b-b11b32271324" />
+
 
 ```bash
 sudo a2dissite 000-default.conf
@@ -172,24 +163,20 @@ sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
 
-![Fixing config errors and confirming the virtual host is working](images/13-virtualhost-test-working.png)
-
 I also updated `/etc/apache2/mods-enabled/dir.conf` so `index.php` takes priority over `index.html`, letting the PHP entry point load by default for the project directory.
 
 ---
 
 ## 6. Verifying PHP Through Apache
 
+<img width="419" height="120" alt="image" src="https://github.com/user-attachments/assets/0b126013-74ed-4119-91b8-1f6a69d923a9" />
+
+
 Finally, I created a PHP test script in the project's document root and confirmed Apache correctly processed it, returning the PHP info page.
 
 ```bash
 echo "<?php phpinfo(); ?>" | sudo tee /var/www/projectlamp/index.php
 ```
-
-<p float="left">
-  <img src="images/14-php-test-script.png" width="45%" alt="Creating the PHP test script" />
-  <img src="images/15-php-info-page.png" width="45%" alt="PHP info page confirming PHP is working" />
-</p>
 
 ### Verification Matrix
 
