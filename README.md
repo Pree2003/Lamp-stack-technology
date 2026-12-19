@@ -178,7 +178,7 @@ echo "<?php phpinfo(); ?>" | sudo tee /var/www/projectlamp/index.php
 
 - SSH access used an EC2 private key pair; the key itself is never committed to this repo.
 - MySQL was locked down with `mysql_secure_installation` immediately after install.
-- Every screenshot in this repo has been reviewed — real IP addresses, instance IDs, key file paths, and usernames from the original setup have been excluded or redacted before publishing.
+
 
 ---
 
