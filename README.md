@@ -40,37 +40,8 @@ I deployed a traditional **LAMP stack** on an AWS EC2 Ubuntu server, covering th
 
 ## Architecture
 
-```text
-                         Internet
-                            │
-                            │ HTTP :80
-                            ▼
-                  ┌─────────────────────┐
-                  │       AWS EC2        │
-                  │    Ubuntu Server     │
-                  │                      │
-                  │  ┌────────────────┐  │
-                  │  │     Apache      │  │
-                  │  │   Web Server    │  │
-                  │  └───────┬────────┘  │
-                  │          ▼           │
-                  │  ┌────────────────┐  │
-                  │  │      PHP        │  │
-                  │  │    Runtime      │  │
-                  │  └───────┬────────┘  │
-                  │          ▼           │
-                  │  ┌────────────────┐  │
-                  │  │     MySQL       │  │
-                  │  │    Database     │  │
-                  │  └────────────────┘  │
-                  └─────────────────────┘
-                            ▲
-                            │ SSH :22
-                            │
-                    Administrator
-```
+<img width="702" height="437" alt="image" src="https://github.com/user-attachments/assets/ac59694d-b963-4f56-af96-ec88c72b8b01" />
 
----
 
 ## 1. Provisioning the EC2 Instance
 
